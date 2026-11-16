@@ -1009,7 +1009,7 @@ class MainSidePanel extends StatelessWidget {
                               : (engine.motor2GearPos ?? 0) >= 11 &&
                                     (engine.motor2GearPos ?? 0) <= 13
                               ? "N"
-                              : ""),
+                              : "-"),
                     valueColor: Colors.blue,
                     valueSize: 32,
                   ),
