@@ -800,6 +800,43 @@ class MavlinkService {
 
     bool changed = false;
 
+    // for (int i = 0; i < 4; i++) {
+    //   final state = (status >> (i * 2)) & 0x03;
+
+    //   final TorpedoStatus newStatus;
+
+    //   switch (state) {
+    //     case 0:
+    //       newStatus = TorpedoStatus.released;
+    //       break;
+
+    //     case 1:
+    //       newStatus = TorpedoStatus.standby;
+    //       break;
+
+    //     case 2:
+    //       newStatus = TorpedoStatus.ready;
+    //       break;
+
+    //     default:
+    //       newStatus = TorpedoStatus.released;
+    //       break;
+    //   }
+
+    //   _checkPendingtorpedoLaunches(MavlinkData.torpedoStatuses);
+
+    //   if (MavlinkData.torpedoStatuses[i] != newStatus) {
+    //     if (MavlinkData.torpedoStatuses[i] == TorpedoStatus.ready &&
+    //         newStatus == TorpedoStatus.released) {
+    //       Snackbar.show("TORPEDO ${1 + i} RELEASED");
+    //     }
+    //     MavlinkData.torpedoStatuses[i] = newStatus;
+    //     changed = true;
+    //   }
+    // }
+
+    // if (changed) NotifierService.triggerTorpedoUpdate();
+
     for (int i = 0; i < 4; i++) {
       final state = (status >> (i * 2)) & 0x03;
 
@@ -823,17 +860,19 @@ class MavlinkService {
           break;
       }
 
-      _checkPendingtorpedoLaunches(MavlinkData.torpedoStatuses);
-
       if (MavlinkData.torpedoStatuses[i] != newStatus) {
         if (MavlinkData.torpedoStatuses[i] == TorpedoStatus.ready &&
             newStatus == TorpedoStatus.released) {
-          Snackbar.show("TORPEDO ${20 + i} LAUNCHED");
+          Snackbar.show("TORPEDO ${1 + i} RELEASED");
         }
+
         MavlinkData.torpedoStatuses[i] = newStatus;
         changed = true;
       }
     }
+
+    // Periksa pending launch setelah semua status diperbarui.
+    _checkPendingtorpedoLaunches(MavlinkData.torpedoStatuses);
 
     if (changed) NotifierService.triggerTorpedoUpdate();
   }
@@ -1109,7 +1148,7 @@ class MavlinkService {
   }) {
     final index = torpedoId - 21;
 
-    if (index < 0 || index > 4) return;
+    if (index < 0 || index >= MavlinkData.torpedoStatuses.length) return;
 
     final currentStatus = MavlinkData.torpedoStatuses[index];
 

@@ -809,11 +809,11 @@ class MainSidePanel extends StatelessWidget {
 
             case TorpedoStatus.standby:
               statusText = "STANDBY";
-              statusColor = Colors.orange;
+              statusColor = Colors.blue;
               break;
 
             case TorpedoStatus.released:
-              statusText = "UNMOUNT";
+              statusText = "RELEASED";
               statusColor = Colors.red;
               break;
           }
