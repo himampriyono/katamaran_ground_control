@@ -991,10 +991,10 @@ class MainSidePanel extends StatelessWidget {
                     title: "MOTOR 1 GEAR POS",
                     value: (engine.motor1GearPos ?? 0) < 1
                         ? "F"
-                        : ((engine.motor1GearPos ?? 0) > 21
+                        : ((engine.motor1GearPos ?? 0) > 18
                               ? "R"
-                              : (engine.motor1GearPos ?? 0) >= 11 &&
-                                    (engine.motor1GearPos ?? 0) <= 13
+                              : (engine.motor1GearPos ?? 0) >= 9 &&
+                                    (engine.motor1GearPos ?? 0) <= 11
                               ? "N"
                               : ""),
                     valueColor: Colors.blue,
@@ -1004,10 +1004,10 @@ class MainSidePanel extends StatelessWidget {
                     title: "MOTOR 2 GEAR POS",
                     value: (engine.motor2GearPos ?? 0) < 1
                         ? "F"
-                        : ((engine.motor2GearPos ?? 0) > 21
+                        : ((engine.motor2GearPos ?? 0) > 18
                               ? "R"
-                              : (engine.motor2GearPos ?? 0) >= 11 &&
-                                    (engine.motor2GearPos ?? 0) <= 13
+                              : (engine.motor2GearPos ?? 0) >= 9 &&
+                                    (engine.motor2GearPos ?? 0) <= 11
                               ? "N"
                               : "-"),
                     valueColor: Colors.blue,

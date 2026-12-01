@@ -907,13 +907,13 @@ class MavlinkService {
 
         case 'RPML':
           MavlinkData.boatEngineTelemetry.value = current.copyWith(
-            motor1Rpm: value,
+            motor1Rpm: value >= 0 ? value * 28.061 : value,
           );
           break;
 
         case 'RPMR':
           MavlinkData.boatEngineTelemetry.value = current.copyWith(
-            motor2Rpm: value,
+            motor2Rpm: value >= 0 ? value * 28.061 : value,
           );
           break;
 
@@ -1214,12 +1214,13 @@ class MavlinkService {
     switch (name) {
       case "RPM_L":
         MavlinkData.boatEngineTelemetry.value = current.copyWith(
-          motor1Rpm: value,
+          motor1Rpm: value * 27.5,
         );
         break;
+
       case "RPM_R":
         MavlinkData.boatEngineTelemetry.value = current.copyWith(
-          motor2Rpm: value,
+          motor2Rpm: value * 27.5,
         );
         break;
       case "FUEL_L":
