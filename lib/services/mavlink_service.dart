@@ -112,6 +112,8 @@ class MavlinkService {
           if (connected) {
             debugPrint("Connected!");
             _startGcsScheduler();
+            sendCommandLong(command: 183, param1: 7, param2: 1100);
+            sendCommandLong(command: 183, param1: 8, param2: 1100);
             Snackbar.show("Mavlink Connected!");
             debugPrint(
               "Target = "
@@ -884,7 +886,7 @@ class MavlinkService {
       final name = String.fromCharCodes(
         nameBytes.takeWhile((byte) => byte != 0),
       ).trim();
-      debugPrint("Got $name Value: ${message.value}");
+      // debugPrint("Got $name Value: ${message.value}");
 
       final value = message.value.toDouble();
       final current = MavlinkData.boatEngineTelemetry.value;
@@ -1199,7 +1201,7 @@ class MavlinkService {
       message.name.takeWhile((code) => code != 0).map((code) => code & 0xFF),
     ).trim();
 
-    debugPrint("got Float: $name");
+    // debugPrint("got Float: $name");
 
     if (name != "RPM_R" &&
         name != "RPM_L" &&
