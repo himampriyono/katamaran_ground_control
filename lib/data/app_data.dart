@@ -61,6 +61,8 @@ class AppData {
   static bool camLeftReady = false;
   static bool camRearReady = false;
   static bool camRightReady = false;
+  static bool servo7Enabled = true;
+  static bool servo8Enabled = true;
 }
 
 class JetsonTelemetry {

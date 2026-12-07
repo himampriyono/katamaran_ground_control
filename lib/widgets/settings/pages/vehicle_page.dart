@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../data/app_data.dart';
 import '../../../data/mavlink_data.dart';
 import '../../../services/mavlink_service.dart';
 import '../widgets/action_button.dart';
@@ -17,9 +18,6 @@ class VehiclePage extends StatefulWidget {
 }
 
 class _VehiclePageState extends State<VehiclePage> {
-  bool _servo7Enabled = true;
-  bool _servo8Enabled = true;
-
   void _resetTopSpeed() {
     MavlinkData.topSpeedMps = 0.0;
     NotifierService.triggerVfrUpdate();
@@ -70,7 +68,7 @@ class _VehiclePageState extends State<VehiclePage> {
     if (!MavlinkData.isMavlinkConnected) return;
 
     setState(() {
-      _servo7Enabled = value;
+      AppData.servo7Enabled = value;
     });
   }
 
@@ -79,7 +77,7 @@ class _VehiclePageState extends State<VehiclePage> {
     if (!MavlinkData.isMavlinkConnected) return;
 
     setState(() {
-      _servo8Enabled = value;
+      AppData.servo8Enabled = value;
     });
   }
 
@@ -127,7 +125,7 @@ class _VehiclePageState extends State<VehiclePage> {
                   SettingsTile(
                     title: "Main Camera",
                     trailing: Switch.adaptive(
-                      value: _servo7Enabled,
+                      value: AppData.servo7Enabled,
                       onChanged: _onServo7Changed,
                       activeThumbColor: Colors.blueAccent,
                     ),
@@ -135,7 +133,7 @@ class _VehiclePageState extends State<VehiclePage> {
                   SettingsTile(
                     title: "Side Camera",
                     trailing: Switch.adaptive(
-                      value: _servo8Enabled,
+                      value: AppData.servo8Enabled,
                       onChanged: _onServo8Changed,
                       activeThumbColor: Colors.blueAccent,
                     ),
