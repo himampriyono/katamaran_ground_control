@@ -223,10 +223,16 @@ class MainSidePanel extends StatelessWidget {
     switch (mode) {
       case 0:
         return "MANUAL";
+      case 1:
+        return "ACRO";
+      case 3:
+        return "STEERING";
       case 4:
         return "HOLD";
       case 5:
         return "LOITER";
+      case 8:
+        return "DOCK";
       case 9:
         return "CIRCLE";
       case 10:

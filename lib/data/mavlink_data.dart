@@ -83,6 +83,9 @@ class MavlinkData {
   // static double? motor1Rpm;
   // static double? motor2Rpm;
 
+  static double topSpeedMps = 0.0;
+  static double topDistanceMeters = 0.0;
+
   static final missionTransfer = ValueNotifier(
     const MissionTransferProgress.idle(),
   );

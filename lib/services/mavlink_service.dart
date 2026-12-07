@@ -170,6 +170,7 @@ class MavlinkService {
       NotifierService.triggerAttitudeUpdate();
     } else if (message is GlobalPositionInt) {
       MavlinkData.lastGlobalPositionInt = message;
+      _updateTopDistance();
       NotifierService.triggerPositionUpdate();
       if (MavlinkData.gotoTarget != null) {
         checkGotoArrival();
@@ -184,12 +185,19 @@ class MavlinkService {
       NotifierService.triggerStatusUpdate();
     } else if (message is VfrHud) {
       MavlinkData.lastVfrHud = message;
+
+      final speedMps = message.groundspeed;
+
+      if (speedMps.isFinite && speedMps > MavlinkData.topSpeedMps) {
+        MavlinkData.topSpeedMps = speedMps;
+      }
       NotifierService.triggerVfrUpdate();
     } else if (message is GpsRawInt) {
       MavlinkData.lastGpsRawInt = message;
       NotifierService.triggerGpsUpdate();
     } else if (message is HomePosition) {
       MavlinkData.lastHomePosition = message;
+      _updateTopDistance();
       NotifierService.triggerHomeUpdate();
     } else if (message is Ping) {
       debugPrint(
@@ -296,6 +304,25 @@ class MavlinkService {
       // debugPrint("${message.mcuTemperature / 100}");
     } else if (message is Statustext) {
       _handleStatusText(message);
+    }
+  }
+
+  void _updateTopDistance() {
+    final pos = MavlinkData.lastGlobalPositionInt;
+    final home = MavlinkData.lastHomePosition;
+
+    if (pos == null || home == null) return;
+
+    final distanceMeters = AppUtils.calculateDistance(
+      pos.lat / 1e7,
+      pos.lon / 1e7,
+      home.latitude / 1e7,
+      home.longitude / 1e7,
+    );
+
+    if (distanceMeters.isFinite &&
+        distanceMeters > MavlinkData.topDistanceMeters) {
+      MavlinkData.topDistanceMeters = distanceMeters;
     }
   }
 
@@ -744,6 +771,7 @@ class MavlinkService {
   void checkGotoArrival() {
     final loiter = 5;
     final circle = 9;
+    final hold = 4;
     final distance = AppUtils.calculateDistance(
       MavlinkData.lastGlobalPositionInt!.lat / 1e7,
       MavlinkData.lastGlobalPositionInt!.lon / 1e7,
@@ -757,7 +785,7 @@ class MavlinkService {
       if (AppData.gotoAction == GotoMenuAction.circleHere) {
         MavlinkService.setMode(circle);
       } else if (AppData.gotoAction == GotoMenuAction.goHere) {
-        MavlinkService.setMode(loiter);
+        MavlinkService.setMode(hold);
       }
     }
   }
