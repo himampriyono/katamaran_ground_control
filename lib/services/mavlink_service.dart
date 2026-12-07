@@ -959,13 +959,13 @@ class MavlinkService {
           );
           break;
 
-        case 'GEARR':
+        case 'GEARL':
           MavlinkData.boatEngineTelemetry.value = current.copyWith(
             motor1GearPos: value,
           );
           break;
 
-        case 'GEARL':
+        case 'GEARR':
           MavlinkData.boatEngineTelemetry.value = current.copyWith(
             motor2GearPos: value,
           );
